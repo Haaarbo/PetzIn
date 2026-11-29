@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet } from 'react-router-dom';
 
 const LINKS = [
   { to: '/reservas', label: 'Reservas' },
@@ -15,7 +15,9 @@ export default function Layout() {
     <>
       <header className="app-header">
         <div className="container app-header__inner">
-          <span className="brand">PetzIn</span>
+          <Link to="/" className="brand">
+            PetzIn
+          </Link>
           <nav className="nav" aria-label="Principal">
             {LINKS.map(({ to, label }) => (
               <NavLink key={to} to={to} className={linkClass}>
