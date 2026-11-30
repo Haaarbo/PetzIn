@@ -3,10 +3,7 @@ import { normalizeText } from '../utils/format.js';
 
 const PAGE_SIZE = 10;
 
-/**
- * Busca e paginação feitas no navegador sobre uma lista já carregada.
- * searchText(item) devolve o texto em que a busca procura (sem diferenciar maiúsculas e acentos).
- */
+// busca e paginação no navegador, sobre a lista já carregada
 export function usePagedList(items, searchText, pageSize = PAGE_SIZE) {
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
