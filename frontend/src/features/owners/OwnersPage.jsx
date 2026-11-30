@@ -12,7 +12,6 @@ import { useAsyncAction } from '../../hooks/useAsyncAction.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
 import { useResource } from '../../hooks/useResource.js';
 import { formatCpf, formatPhone } from '../../utils/format.js';
-import CompactList from '../../components/CompactList.jsx';
 import OwnerForm from './OwnerForm.jsx';
 
 /** Exclui o dono (e os telefones dele). Devolve false se o usuário desistir. */

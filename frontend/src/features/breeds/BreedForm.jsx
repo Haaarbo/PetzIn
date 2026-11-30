@@ -39,6 +39,7 @@ export default function BreedForm({ breed, species, defaultSpeciesId, onSaved, o
       <div className="form-grid">
         <SelectField
           label="Espécie"
+          searchable
           placeholder="Selecione…"
           options={speciesOptions}
           value={form.species_id}

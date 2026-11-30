@@ -6,7 +6,10 @@ import AsyncContent from '../../components/AsyncContent.jsx';
 import Button from '../../components/Button.jsx';
 import { SelectField } from '../../components/Field.jsx';
 import PageHeader from '../../components/PageHeader.jsx';
+import Pagination from '../../components/Pagination.jsx';
+import SearchBox from '../../components/SearchBox.jsx';
 import { useAsyncAction } from '../../hooks/useAsyncAction.js';
+import { usePagedList } from '../../hooks/usePagedList.js';
 import { useResource } from '../../hooks/useResource.js';
 import BreedForm from './BreedForm.jsx';
 
@@ -23,6 +26,8 @@ async function removeBreed(breed) {
   return true;
 }
 
+const breedSearchText = (breed) => `${breed.name_breed} ${breed.species.name_specie}`;
+
 export default function BreedsPage() {
   const [speciesFilter, setSpeciesFilter] = useState('');
   const species = useResource(speciesApi.list);
@@ -31,7 +36,12 @@ export default function BreedsPage() {
   const removal = useAsyncAction(removeBreed);
 
   const list = [...(breeds.data ?? [])].sort((a, b) => a.name_breed.localeCompare(b.name_breed));
+  const paged = usePagedList(list, breedSearchText);
   const speciesOptions = (species.data ?? []).map((item) => ({ value: String(item.id), label: item.name_specie }));
+
+  let emptyMessage = null;
+  if (list.length === 0) emptyMessage = 'Nenhuma raça cadastrada.';
+  else if (paged.totalItems === 0) emptyMessage = 'Nenhuma raça encontrada para a busca.';
 
   function openForm(breed) {
     removal.reset();
@@ -76,43 +86,57 @@ export default function BreedsPage() {
       <ErrorSummary error={removal.error} />
 
       <AsyncContent loading={breeds.loading} error={breeds.error}>
-        {list.length === 0 ? (
-          <p className="muted">Nenhuma raça cadastrada.</p>
-        ) : (
-          <div className="table-wrap">
-            <table className="table">
-              <thead>
-                <tr>
-                  <th>Raça</th>
-                  <th>Espécie</th>
-                  <th aria-label="Ações" />
-                </tr>
-              </thead>
-              <tbody>
-                {list.map((breed) => (
-                  <tr key={breed.id}>
-                    <td>{breed.name_breed}</td>
-                    <td>{breed.species.name_specie}</td>
-                    <td>
-                      <div className="actions">
-                        <Button variant="secondary" className="btn--small" onClick={() => openForm(breed)}>
-                          Editar
-                        </Button>
-                        <Button
-                          variant="danger"
-                          className="btn--small"
-                          pending={removal.pending}
-                          onClick={() => handleRemove(breed)}
-                        >
-                          Excluir
-                        </Button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        {list.length > 0 && (
+          <div className="toolbar">
+            <SearchBox value={paged.query} onChange={paged.setQuery} placeholder="Buscar raça ou espécie" />
           </div>
+        )}
+
+        {emptyMessage ? (
+          <p className="muted">{emptyMessage}</p>
+        ) : (
+          <>
+            <div className="table-wrap">
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th>Raça</th>
+                    <th>Espécie</th>
+                    <th aria-label="Ações" />
+                  </tr>
+                </thead>
+                <tbody>
+                  {paged.pageItems.map((breed) => (
+                    <tr key={breed.id}>
+                      <td>{breed.name_breed}</td>
+                      <td>{breed.species.name_specie}</td>
+                      <td>
+                        <div className="actions">
+                          <Button variant="secondary" className="btn--small" onClick={() => openForm(breed)}>
+                            Editar
+                          </Button>
+                          <Button
+                            variant="danger"
+                            className="btn--small"
+                            pending={removal.pending}
+                            onClick={() => handleRemove(breed)}
+                          >
+                            Excluir
+                          </Button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <Pagination
+              page={paged.page}
+              totalPages={paged.totalPages}
+              totalItems={paged.totalItems}
+              onPageChange={paged.setPage}
+            />
+          </>
         )}
       </AsyncContent>
     </>

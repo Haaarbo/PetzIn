@@ -415,3 +415,32 @@ a.brand:hover {
   font-size: 0.75rem;
   cursor: default;
 }
+
+/* Busca e paginação */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.search-box {
+  width: min(360px, 100%);
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 24px;
+}
+
+.pagination__buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

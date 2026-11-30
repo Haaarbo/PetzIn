@@ -81,3 +81,10 @@ export function addDaysIso(isoDate, days) {
 
   return new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10);
 }
+
+/** Texto em minúsculas e sem acentos, para comparar buscas ("Raça" encontra "raca"). */
+export const normalizeText = (value) =>
+  String(value ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
