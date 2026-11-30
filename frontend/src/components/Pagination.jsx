@@ -1,6 +1,5 @@
 import Button from './Button.jsx';
 
-/** Total de registros e botões para trocar de página (só aparecem se houver mais de uma). */
 export default function Pagination({ page, totalPages, totalItems, onPageChange }) {
   if (totalItems === 0) return null;
 

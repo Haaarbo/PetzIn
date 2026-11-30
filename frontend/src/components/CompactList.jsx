@@ -1,7 +1,3 @@
-/**
- * Mostra só os primeiros itens de uma lista e um selo "+N" com a quantidade dos demais.
- * Passando o mouse sobre o selo aparece a lista completa.
- */
 export default function CompactList({ items, visible = 1, empty = '—' }) {
   if (items.length === 0) return empty;
 

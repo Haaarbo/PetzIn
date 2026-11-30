@@ -1,4 +1,3 @@
-/** Caixa de busca para filtrar uma lista enquanto o usuário digita. */
 export default function SearchBox({ value, onChange, placeholder = 'Buscar…' }) {
   return (
     <input
