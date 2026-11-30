@@ -2,10 +2,8 @@ import Button from '../../components/Button.jsx';
 import { formatPhone } from '../../utils/format.js';
 import { newPhone } from './ownerModel.js';
 
-/** Máximo de telefones por dono no formulário. */
 const MAX_PHONES = 5;
 
-/** Lista editável de telefones de um dono (vários por dono). */
 export default function PhonesField({ phones, onChange }) {
   const update = (key, value) =>
     onChange(phones.map((phone) => (phone.key === key ? { ...phone, phone_number: formatPhone(value) } : phone)));

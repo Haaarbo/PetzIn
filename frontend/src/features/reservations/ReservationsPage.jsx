@@ -12,7 +12,6 @@ import { useResource } from '../../hooks/useResource.js';
 import { countNights, formatCurrency, formatDate } from '../../utils/format.js';
 import ReservationForm from './ReservationForm.jsx';
 
-/** Cancela a reserva. Devolve false se o usuário desistir. */
 async function removeReservation(reservation) {
   if (!window.confirm('Cancelar esta reserva?')) return false;
 
@@ -27,11 +26,10 @@ export default function ReservationsPage() {
   const [creating, setCreating] = useState(false);
   const removal = useAsyncAction(removeReservation);
 
-  // Mais recentes primeiro. O nome do dono vem da lista de donos, pelo id.
+  // o nome do dono vem da lista de donos, pelo id
   const list = [...(reservations.data ?? [])].sort((a, b) => b.checkin.localeCompare(a.checkin));
   const ownerNames = new Map((owners.data ?? []).map((owner) => [owner.id, owner.name_owner]));
 
-  // Texto em que a busca procura: pets, dono, datas e número do canil.
   const searchText = (reservation) =>
     [
       ...reservation.pets.map((pet) => pet.name_pet),

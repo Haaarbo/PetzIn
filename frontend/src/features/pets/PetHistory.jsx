@@ -4,7 +4,6 @@ import Button from '../../components/Button.jsx';
 import { useResource } from '../../hooks/useResource.js';
 import { countNights, formatCurrency, formatDate } from '../../utils/format.js';
 
-/** Histórico de hospedagens de um pet (GET /api/pets/{id}/reservations). */
 export default function PetHistory({ pet, onClose }) {
   const history = useResource(() => petsApi.history(pet.id), [pet.id]);
   const reservations = history.data?.data ?? [];

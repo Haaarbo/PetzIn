@@ -13,7 +13,6 @@ import { usePagedList } from '../../hooks/usePagedList.js';
 import { useResource } from '../../hooks/useResource.js';
 import BreedForm from './BreedForm.jsx';
 
-/** Exclui a raça, desde que nenhum pet use ela. Devolve false se o usuário desistir. */
 async function removeBreed(breed) {
   const pets = await petsApi.list({ breeds_id: breed.id });
   if (pets.length > 0) {
@@ -77,6 +76,7 @@ export default function BreedsPage() {
 
       <SelectField
         label="Filtrar por espécie"
+        searchable
         placeholder="Todas as espécies"
         options={speciesOptions}
         value={speciesFilter}

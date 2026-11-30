@@ -14,7 +14,6 @@ import { useResource } from '../../hooks/useResource.js';
 import { formatCpf, formatPhone } from '../../utils/format.js';
 import OwnerForm from './OwnerForm.jsx';
 
-/** Exclui o dono (e os telefones dele). Devolve false se o usuário desistir. */
 async function removeOwner(owner) {
   if (owner.pets.length > 0) {
     throw new ApiError(409, `${owner.name_owner} tem pets cadastrados. Exclua os pets antes de excluir o dono.`);
@@ -27,7 +26,6 @@ async function removeOwner(owner) {
   return true;
 }
 
-/** Texto em que a busca procura: nome, CPF e telefones (com e sem formatação). */
 const ownerSearchText = (owner) =>
   [
     owner.name_owner,

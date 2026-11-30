@@ -7,7 +7,6 @@ import { useAsyncAction } from '../../hooks/useAsyncAction.js';
 import { useResource } from '../../hooks/useResource.js';
 import { countNights, formatCurrency } from '../../utils/format.js';
 
-/** Um dono pode colocar até dois pets no mesmo canil. */
 const MAX_PETS = 2;
 
 export default function ReservationForm({ owners, onSaved, onCancel }) {
@@ -16,7 +15,6 @@ export default function ReservationForm({ owners, onSaved, onCancel }) {
   const save = useAsyncAction((payload) => reservationsApi.create(payload));
   const fieldErrors = save.error?.fieldErrors ?? {};
 
-  // Assim que as duas datas formam um período válido, consulta os canis livres nele.
   const nights = countNights(form.checkin, form.checkout);
   const kennels = useResource(
     () => (nights > 0 ? kennelsApi.available(form.checkin, form.checkout) : Promise.resolve([])),
@@ -60,7 +58,7 @@ export default function ReservationForm({ owners, onSaved, onCancel }) {
     setProblems(found);
     if (found.length > 0) return;
 
-    // Sem canil escolhido, a API usa o primeiro canil livre.
+    // sem canil escolhido, a API usa o primeiro livre
     const payload = { pet_ids: form.petIds, checkin: form.checkin, checkout: form.checkout };
     if (chosenKennel) payload.kennels_id = chosenKennel.id;
 
@@ -76,6 +74,7 @@ export default function ReservationForm({ owners, onSaved, onCancel }) {
 
       <SelectField
         label="Dono"
+        searchable
         searchable
         placeholder="Selecione o dono…"
         options={ownerOptions}

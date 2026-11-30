@@ -3,16 +3,12 @@ import { formatCpf, formatPhone, isValidCpf, isValidPhone, onlyDigits } from '..
 
 let nextKey = 0;
 
-/**
- * Telefone no formulário. `key` identifica a linha na tela;
- * `id` só existe para telefones que já estão salvos no banco.
- */
+// key é só da tela; id existe apenas nos telefones já salvos
 export function newPhone(data = {}) {
   nextKey += 1;
   return { key: nextKey, id: null, phone_number: '', ...data };
 }
 
-/** Valores iniciais do formulário: vazios para um dono novo, ou os dados do dono sendo editado. */
 export function toFormState(owner) {
   return {
     name_owner: owner?.name_owner ?? '',
@@ -23,7 +19,6 @@ export function toFormState(owner) {
   };
 }
 
-/** Validação feita no navegador, antes de enviar. Devolve a lista de problemas encontrados. */
 export function validateOwnerForm(form) {
   const problems = [];
 
@@ -41,11 +36,7 @@ export function validateOwnerForm(form) {
   return problems;
 }
 
-/**
- * Salva o dono e os telefones.
- * Dono novo: um único POST com os telefones. Dono existente: altera o dono e,
- * para cada telefone, só exclui, altera ou cria o que de fato mudou.
- */
+// dono novo: um POST só; dono existente: exclui, altera ou cria só os telefones que mudaram
 export async function saveOwner(original, form) {
   const phones = form.phones
     .map((phone) => ({ ...phone, phone_number: onlyDigits(phone.phone_number) }))

@@ -66,7 +66,7 @@ class PhonesTable extends Table
             ->maxLength('phone_number', 20)
             ->requirePresence('phone_number', 'create')
             ->notEmptyString('phone_number')
-            ->add('phone_number', 'unique', ['rule' => 'validateUnique', 'provider' => 'table']);
+            ->add('phone_number', 'unique', ['rule' => 'validateUnique', 'provider' => 'table', 'message' => 'Este telefone já está cadastrado.']);
 
         return $validator;
     }
@@ -80,7 +80,7 @@ class PhonesTable extends Table
      */
     public function buildRules(RulesChecker $rules): RulesChecker
     {
-        $rules->add($rules->isUnique(['phone_number']), ['errorField' => 'phone_number']);
+        $rules->add($rules->isUnique(['phone_number'], 'Este telefone já está cadastrado.'), ['errorField' => 'phone_number']);
         $rules->add($rules->existsIn(['owners_id'], 'Owners'), ['errorField' => 'owners_id']);
 
         return $rules;

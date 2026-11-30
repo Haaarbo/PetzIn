@@ -57,7 +57,7 @@ class OwnersTable extends Table
             ->maxLength('cpf', 15)
             ->requirePresence('cpf', 'create')
             ->notEmptyString('cpf')
-            ->add('cpf', 'unique', ['rule' => 'validateUnique', 'provider' => 'table']);
+            ->add('cpf', 'unique', ['rule' => 'validateUnique', 'provider' => 'table', 'message' => 'Já existe um dono cadastrado com este CPF.']);
 
         $validator
             ->scalar('name_owner')
@@ -77,8 +77,7 @@ class OwnersTable extends Table
      */
     public function buildRules(RulesChecker $rules): RulesChecker
     {
-        $rules->add($rules->isUnique(['id']), ['errorField' => 'id']);
-        $rules->add($rules->isUnique(['cpf']), ['errorField' => 'cpf']);
+        $rules->add($rules->isUnique(['cpf'], 'Já existe um dono cadastrado com este CPF.'), ['errorField' => 'cpf']);
 
         return $rules;
     }

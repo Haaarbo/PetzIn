@@ -7,7 +7,6 @@ import { formatCpf } from '../../utils/format.js';
 import { saveOwner, toFormState, validateOwnerForm } from './ownerModel.js';
 import PhonesField from './PhonesField.jsx';
 
-/** Cadastro e edição de dono. `owner` é null quando se está criando um dono novo. */
 export default function OwnerForm({ owner, onSaved, onCancel }) {
   const [form, setForm] = useState(() => toFormState(owner));
   const [problems, setProblems] = useState([]);

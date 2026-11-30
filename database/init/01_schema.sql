@@ -27,7 +27,7 @@ CREATE TABLE `breeds` (
   `species_id` int NOT NULL,
   `name_breed` varchar(100) NOT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `name_breed_UNIQUE` (`name_breed`),
+  UNIQUE KEY `uq_breeds_species_name` (`species_id`,`name_breed`),
   KEY `fk_breeds_species1_idx` (`species_id`),
   CONSTRAINT `fk_breeds_species1` FOREIGN KEY (`species_id`) REFERENCES `species` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -78,7 +78,6 @@ CREATE TABLE `owners` (
   `cpf` varchar(15) NOT NULL,
   `name_owner` varchar(255) NOT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `id_UNIQUE` (`id`),
   UNIQUE KEY `cpf_UNIQUE` (`cpf`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -191,8 +190,6 @@ CREATE TABLE `reservations` (
   `created` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `modified` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `checkout_UNIQUE` (`checkout`),
-  UNIQUE KEY `checkin_UNIQUE` (`checkin`),
   KEY `fk_reservations_kennels1_idx` (`kennels_id`),
   CONSTRAINT `fk_reservations_kennels1` FOREIGN KEY (`kennels_id`) REFERENCES `kennels` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

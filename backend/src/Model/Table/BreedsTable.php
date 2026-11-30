@@ -66,8 +66,7 @@ class BreedsTable extends Table
             ->scalar('name_breed')
             ->maxLength('name_breed', 100)
             ->requirePresence('name_breed', 'create')
-            ->notEmptyString('name_breed')
-            ->add('name_breed', 'unique', ['rule' => 'validateUnique', 'provider' => 'table']);
+            ->notEmptyString('name_breed');
 
         return $validator;
     }
@@ -81,7 +80,7 @@ class BreedsTable extends Table
      */
     public function buildRules(RulesChecker $rules): RulesChecker
     {
-        $rules->add($rules->isUnique(['name_breed']), ['errorField' => 'name_breed']);
+        $rules->add($rules->isUnique(['species_id', 'name_breed'], 'Esta raça já está cadastrada para a espécie.'), ['errorField' => 'name_breed']);
         $rules->add($rules->existsIn(['species_id'], 'Species'), ['errorField' => 'species_id']);
 
         return $rules;

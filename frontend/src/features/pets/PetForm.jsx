@@ -6,7 +6,6 @@ import { SelectField, TextField } from '../../components/Field.jsx';
 import { useAsyncAction } from '../../hooks/useAsyncAction.js';
 import { formatCpf } from '../../utils/format.js';
 
-/** Permite cadastrar uma raça que ainda não está na lista, sem sair do formulário do pet. */
 function BreedQuickAdd({ speciesId, onAdded }) {
   const [name, setName] = useState('');
   const create = useAsyncAction((data) => breedsApi.create(data));
@@ -47,7 +46,6 @@ function BreedQuickAdd({ speciesId, onAdded }) {
   );
 }
 
-/** Cadastro e edição de pet. `pet` é null quando se está criando um pet novo. */
 export default function PetForm({ pet, owners, species, onSpeciesChanged, onSaved, onCancel }) {
   const [form, setForm] = useState(() => ({
     owners_id: pet ? String(pet.owners_id) : '',
@@ -114,6 +112,7 @@ export default function PetForm({ pet, owners, species, onSpeciesChanged, onSave
         <SelectField
           label="Dono"
           searchable
+          searchable
           placeholder="Selecione…"
           options={ownerOptions}
           value={form.owners_id}
@@ -123,6 +122,7 @@ export default function PetForm({ pet, owners, species, onSpeciesChanged, onSave
         <SelectField
           label="Espécie"
           searchable
+          searchable
           placeholder="Selecione…"
           options={speciesOptions}
           value={form.species_id}
@@ -130,6 +130,7 @@ export default function PetForm({ pet, owners, species, onSpeciesChanged, onSave
         />
         <SelectField
           label="Raça"
+          searchable
           searchable
           placeholder={form.species_id ? 'Selecione…' : 'Escolha a espécie primeiro'}
           options={breedOptions}

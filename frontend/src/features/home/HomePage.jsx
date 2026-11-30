@@ -5,7 +5,6 @@ import PageHeader from '../../components/PageHeader.jsx';
 import { useResource } from '../../hooks/useResource.js';
 import { addDaysIso, formatDate, todayIso } from '../../utils/format.js';
 
-/** Quantos dias à frente a lista de próximas entradas mostra. */
 const UPCOMING_DAYS = 7;
 
 function StatCard({ to, value, label }) {
@@ -59,7 +58,7 @@ export default function HomePage() {
   const lastDay = addDaysIso(today, UPCOMING_DAYS);
   const all = reservations.data ?? [];
 
-  // Hospedado hoje: já entrou e ainda não saiu (o dia da saída já está livre).
+  // hospedado hoje: já entrou e ainda não saiu (o dia da saída fica livre)
   const staying = all
     .filter((reservation) => reservation.checkin <= today && today < reservation.checkout)
     .sort((a, b) => a.checkout.localeCompare(b.checkout));

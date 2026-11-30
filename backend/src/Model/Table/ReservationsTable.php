@@ -98,8 +98,6 @@ class ReservationsTable extends Table
      */
     public function buildRules(RulesChecker $rules): RulesChecker
     {
-        $rules->add($rules->isUnique(['checkout']), ['errorField' => 'checkout']);
-        $rules->add($rules->isUnique(['checkin']), ['errorField' => 'checkin']);
         $rules->add($rules->existsIn(['kennels_id'], 'Kennels'), ['errorField' => 'kennels_id']);
 
         return $rules;

@@ -13,7 +13,6 @@ import { useResource } from '../../hooks/useResource.js';
 import PetForm from './PetForm.jsx';
 import PetHistory from './PetHistory.jsx';
 
-/** Exclui o pet, desde que ele não tenha reservas no histórico. Devolve false se o usuário desistir. */
 async function removePet(pet) {
   const { data: history } = await petsApi.history(pet.id);
   if (history.length > 0) {
@@ -26,7 +25,6 @@ async function removePet(pet) {
   return true;
 }
 
-/** Texto em que a busca procura: nome do pet, dono, raça e espécie. */
 const petSearchText = (pet) =>
   [pet.name_pet, pet.owner.name_owner, pet.breed.name_breed, pet.breed.species.name_specie].join(' ');
 

@@ -1,0 +1,70 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pt_BR\n"
+
+msgid "The provided value is invalid"
+msgstr "Valor inválido"
+
+msgid "This field cannot be left empty"
+msgstr "Este campo não pode ficar vazio"
+
+msgid "This field is required"
+msgstr "Este campo é obrigatório"
+
+msgid "This value does not exist"
+msgstr "Este registro não existe"
+
+msgid "This value is already in use"
+msgstr "Este valor já está em uso"
+
+msgid "The provided value must be an integer"
+msgstr "O valor deve ser um número inteiro"
+
+msgid "The provided value must be numeric"
+msgstr "O valor deve ser numérico"
+
+msgid "The provided value must be scalar"
+msgstr "O valor deve ser um texto ou um número"
+
+msgid "The provided value must be an array"
+msgstr "O valor deve ser uma lista"
+
+msgid "The provided value must be a boolean"
+msgstr "O valor deve ser verdadeiro ou falso"
+
+msgid "The provided value must be an e-mail address"
+msgstr "O valor deve ser um e-mail válido"
+
+msgid "The provided value must be a time"
+msgstr "O valor deve ser um horário válido"
+
+msgid "The provided value must be a localized time, date or date and time"
+msgstr "O valor deve ser uma data ou um horário válido"
+
+msgid "The provided value must be at least `{0}` characters long"
+msgstr "O valor deve ter no mínimo {0} caracteres"
+
+msgid "The provided value must be at most `{0}` characters long"
+msgstr "O valor deve ter no máximo {0} caracteres"
+
+msgid "The provided value must be greater than `{0}`"
+msgstr "O valor deve ser maior que {0}"
+
+msgid "The provided value must be greater than or equal to `{0}`"
+msgstr "O valor deve ser maior ou igual a {0}"
+
+msgid "The provided value must be less than `{0}`"
+msgstr "O valor deve ser menor que {0}"
+
+msgid "The provided value must be less than or equal to `{0}`"
+msgstr "O valor deve ser menor ou igual a {0}"
+
+msgid "The provided value must have at least `{0}` elements"
+msgstr "Informe pelo menos {0} itens"
+
+msgid "The provided value must have at most `{0}` elements"
+msgstr "Informe no máximo {0} itens"
+
+msgid "The provided value must match against the pattern `{0}`"
+msgstr "O valor não está no formato esperado"

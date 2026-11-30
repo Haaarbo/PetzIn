@@ -5,7 +5,6 @@ import Button from '../../components/Button.jsx';
 import { SelectField, TextField } from '../../components/Field.jsx';
 import { useAsyncAction } from '../../hooks/useAsyncAction.js';
 
-/** Cadastro e edição de raça. `breed` é null quando se está criando uma raça nova. */
 export default function BreedForm({ breed, species, defaultSpeciesId, onSaved, onCancel }) {
   const [form, setForm] = useState({
     species_id: breed ? String(breed.species_id) : defaultSpeciesId,
@@ -39,6 +38,7 @@ export default function BreedForm({ breed, species, defaultSpeciesId, onSaved, o
       <div className="form-grid">
         <SelectField
           label="Espécie"
+          searchable
           searchable
           placeholder="Selecione…"
           options={speciesOptions}

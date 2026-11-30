@@ -12,7 +12,6 @@ import { usePagedList } from '../../hooks/usePagedList.js';
 import { useResource } from '../../hooks/useResource.js';
 import SpeciesForm from './SpeciesForm.jsx';
 
-/** Exclui a espécie, desde que ela não tenha raças. Devolve false se o usuário desistir. */
 async function removeSpecies(species) {
   if (species.breeds.length > 0) {
     throw new ApiError(

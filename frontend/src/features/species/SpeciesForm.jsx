@@ -5,7 +5,6 @@ import Button from '../../components/Button.jsx';
 import { TextField } from '../../components/Field.jsx';
 import { useAsyncAction } from '../../hooks/useAsyncAction.js';
 
-/** Cadastro e edição de espécie. `species` é null quando se está criando uma espécie nova. */
 export default function SpeciesForm({ species, onSaved, onCancel }) {
   const [name, setName] = useState(species?.name_specie ?? '');
   const [problems, setProblems] = useState([]);

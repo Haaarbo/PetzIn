@@ -61,7 +61,7 @@ class SpeciesTable extends Table
             ->maxLength('name_specie', 50)
             ->requirePresence('name_specie', 'create')
             ->notEmptyString('name_specie')
-            ->add('name_specie', 'unique', ['rule' => 'validateUnique', 'provider' => 'table']);
+            ->add('name_specie', 'unique', ['rule' => 'validateUnique', 'provider' => 'table', 'message' => 'Esta espécie já está cadastrada.']);
 
         return $validator;
     }
@@ -75,7 +75,7 @@ class SpeciesTable extends Table
      */
     public function buildRules(RulesChecker $rules): RulesChecker
     {
-        $rules->add($rules->isUnique(['name_specie']), ['errorField' => 'name_specie']);
+        $rules->add($rules->isUnique(['name_specie'], 'Esta espécie já está cadastrada.'), ['errorField' => 'name_specie']);
 
         return $rules;
     }
