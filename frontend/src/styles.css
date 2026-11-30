@@ -403,3 +403,15 @@ a.brand:hover {
 .section {
   margin-bottom: 32px;
 }
+
+/* Selo "+N" das listas compactas */
+.badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: var(--muted);
+  color: var(--white);
+  font-size: 0.75rem;
+  cursor: default;
+}
