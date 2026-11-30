@@ -8,17 +8,24 @@ import PageHeader from '../../components/PageHeader.jsx';
 import Pagination from '../../components/Pagination.jsx';
 import SearchBox from '../../components/SearchBox.jsx';
 import { useAsyncAction } from '../../hooks/useAsyncAction.js';
+import { useConfirm } from '../../hooks/useConfirm.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
 import { useResource } from '../../hooks/useResource.js';
 import PetForm from './PetForm.jsx';
 import PetHistory from './PetHistory.jsx';
 
-async function removePet(pet) {
+async function removePet(pet, confirm) {
   const { data: history } = await petsApi.history(pet.id);
   if (history.length > 0) {
     throw new ApiError(409, `${pet.name_pet} tem reservas no histórico e não pode ser excluído.`);
   }
-  if (!window.confirm(`Excluir o pet ${pet.name_pet}?`)) return false;
+  const confirmed = await confirm({
+    title: 'Excluir pet?',
+    message: `${pet.name_pet} será excluído. Esta ação não pode ser desfeita.`,
+    confirmLabel: 'Excluir',
+    variant: 'danger',
+  });
+  if (!confirmed) return false;
 
   await petsApi.remove(pet.id);
 
@@ -34,7 +41,8 @@ export default function PetsPage() {
   const species = useResource(speciesApi.list);
   const [editing, setEditing] = useState(null);
   const [historyPet, setHistoryPet] = useState(null);
-  const removal = useAsyncAction(removePet);
+  const confirm = useConfirm();
+  const removal = useAsyncAction((pet) => removePet(pet, confirm));
 
   const list = pets.data ?? [];
   const paged = usePagedList(list, petSearchText);

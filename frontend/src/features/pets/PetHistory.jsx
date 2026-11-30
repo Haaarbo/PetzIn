@@ -31,17 +31,30 @@ export default function PetHistory({ pet, onClose }) {
                   <th>Diárias</th>
                   <th>Total</th>
                   <th>Pets na reserva</th>
+                  <th>Situação</th>
                 </tr>
               </thead>
               <tbody>
                 {reservations.map((reservation) => (
-                  <tr key={reservation.id}>
+                  <tr key={reservation.id} className={reservation.canceled_at ? 'row--canceled' : undefined}>
                     <td>{formatDate(reservation.checkin)}</td>
                     <td>{formatDate(reservation.checkout)}</td>
                     <td>{reservation.kennels_id}</td>
                     <td>{countNights(reservation.checkin, reservation.checkout)}</td>
                     <td>{formatCurrency(reservation.total_amount)}</td>
                     <td>{reservation.pets.map((item) => item.name_pet).join(', ')}</td>
+                    <td>
+                      {reservation.canceled_at ? (
+                        <span
+                          className="badge badge--danger"
+                          title={`Cancelada em ${formatDate(reservation.canceled_at.slice(0, 10))}`}
+                        >
+                          Cancelada
+                        </span>
+                      ) : (
+                        'Ativa'
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>

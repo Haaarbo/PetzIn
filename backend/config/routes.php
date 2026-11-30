@@ -21,6 +21,12 @@ return function (RouteBuilder $routes): void {
             ['id' => '[0-9]+', 'pass' => ['id']],
         );
 
+        $api->connect(
+            '/reservations/{id}/cancel',
+            ['controller' => 'Reservations', 'action' => 'cancel', '_method' => 'POST'],
+            ['id' => '[0-9]+', 'pass' => ['id']],
+        );
+
         foreach (['Owners', 'Phones', 'Species', 'Breeds', 'Pets', 'Kennels', 'Reservations'] as $resource) {
             $api->resources($resource);
         }

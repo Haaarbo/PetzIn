@@ -56,7 +56,7 @@ export default function HomePage() {
 
   const today = todayIso();
   const lastDay = addDaysIso(today, UPCOMING_DAYS);
-  const all = reservations.data ?? [];
+  const all = (reservations.data ?? []).filter((reservation) => !reservation.canceled_at);
 
   // hospedado hoje: já entrou e ainda não saiu (o dia da saída fica livre)
   const staying = all

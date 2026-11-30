@@ -187,6 +187,7 @@ CREATE TABLE `reservations` (
   `checkin` date NOT NULL,
   `checkout` date NOT NULL,
   `total_amount` decimal(10,2) NOT NULL,
+  `canceled_at` datetime DEFAULT NULL,
   `created` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `modified` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),

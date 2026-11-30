@@ -203,6 +203,7 @@ class ReservationService
         $query->where([
             'Reservations.checkin <' => $checkout->format('Y-m-d'),
             'Reservations.checkout >' => $checkin->format('Y-m-d'),
+            'Reservations.canceled_at IS' => null,
         ]);
         if ($ignoreId !== null) {
             $query->where(['Reservations.id !=' => $ignoreId]);

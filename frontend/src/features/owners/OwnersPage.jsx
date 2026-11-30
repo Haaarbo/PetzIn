@@ -9,16 +9,23 @@ import PageHeader from '../../components/PageHeader.jsx';
 import Pagination from '../../components/Pagination.jsx';
 import SearchBox from '../../components/SearchBox.jsx';
 import { useAsyncAction } from '../../hooks/useAsyncAction.js';
+import { useConfirm } from '../../hooks/useConfirm.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
 import { useResource } from '../../hooks/useResource.js';
 import { formatCpf, formatPhone } from '../../utils/format.js';
 import OwnerForm from './OwnerForm.jsx';
 
-async function removeOwner(owner) {
+async function removeOwner(owner, confirm) {
   if (owner.pets.length > 0) {
     throw new ApiError(409, `${owner.name_owner} tem pets cadastrados. Exclua os pets antes de excluir o dono.`);
   }
-  if (!window.confirm(`Excluir o dono ${owner.name_owner}?`)) return false;
+  const confirmed = await confirm({
+    title: 'Excluir dono?',
+    message: `${owner.name_owner} e os telefones dele serão excluídos. Esta ação não pode ser desfeita.`,
+    confirmLabel: 'Excluir',
+    variant: 'danger',
+  });
+  if (!confirmed) return false;
 
   await Promise.all(owner.phones.map((phone) => phonesApi.remove(phone.id)));
   await ownersApi.remove(owner.id);
@@ -37,7 +44,8 @@ const ownerSearchText = (owner) =>
 export default function OwnersPage() {
   const owners = useResource(ownersApi.list);
   const [editing, setEditing] = useState(null);
-  const removal = useAsyncAction(removeOwner);
+  const confirm = useConfirm();
+  const removal = useAsyncAction((owner) => removeOwner(owner, confirm));
 
   const list = owners.data ?? [];
   const paged = usePagedList(list, ownerSearchText);

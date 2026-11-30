@@ -16,7 +16,10 @@ export const ownersApi = resource('/owners');
 export const phonesApi = resource('/phones');
 export const speciesApi = resource('/species');
 export const breedsApi = resource('/breeds');
-export const reservationsApi = resource('/reservations');
+export const reservationsApi = {
+  ...resource('/reservations'),
+  cancel: (id) => request(`/reservations/${id}/cancel`, { method: 'POST' }).then(unwrap),
+};
 
 export const petsApi = {
   ...resource('/pets'),

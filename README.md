@@ -74,6 +74,7 @@ O modelo do Workbench está em `database/petzin_model.mwb` e o SQL em `database/
 - Até 2 pets por reserva, do mesmo dono (considerado "mesma família").
 - A reserva é recusada se o canil estiver ocupado no período, se o pet já tiver reserva no período ou se o hotel estiver lotado. Sem canil informado, é usado o primeiro livre.
 - No dia da saída o canil fica livre para uma nova entrada.
+- Reserva cancelada continua no histórico, marcada como cancelada, e libera o canil.
 
 ## API
 

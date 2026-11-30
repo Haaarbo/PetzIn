@@ -9,16 +9,23 @@ import PageHeader from '../../components/PageHeader.jsx';
 import Pagination from '../../components/Pagination.jsx';
 import SearchBox from '../../components/SearchBox.jsx';
 import { useAsyncAction } from '../../hooks/useAsyncAction.js';
+import { useConfirm } from '../../hooks/useConfirm.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
 import { useResource } from '../../hooks/useResource.js';
 import BreedForm from './BreedForm.jsx';
 
-async function removeBreed(breed) {
+async function removeBreed(breed, confirm) {
   const pets = await petsApi.list({ breeds_id: breed.id });
   if (pets.length > 0) {
     throw new ApiError(409, `Existem pets da raça ${breed.name_breed}. Altere ou exclua os pets antes de excluir a raça.`);
   }
-  if (!window.confirm(`Excluir a raça ${breed.name_breed}?`)) return false;
+  const confirmed = await confirm({
+    title: 'Excluir raça?',
+    message: `A raça ${breed.name_breed} será excluída. Esta ação não pode ser desfeita.`,
+    confirmLabel: 'Excluir',
+    variant: 'danger',
+  });
+  if (!confirmed) return false;
 
   await breedsApi.remove(breed.id);
 
@@ -32,7 +39,8 @@ export default function BreedsPage() {
   const species = useResource(speciesApi.list);
   const breeds = useResource(() => breedsApi.list({ species_id: speciesFilter }), [speciesFilter]);
   const [editing, setEditing] = useState(null);
-  const removal = useAsyncAction(removeBreed);
+  const confirm = useConfirm();
+  const removal = useAsyncAction((breed) => removeBreed(breed, confirm));
 
   const list = [...(breeds.data ?? [])].sort((a, b) => a.name_breed.localeCompare(b.name_breed));
   const paged = usePagedList(list, breedSearchText);

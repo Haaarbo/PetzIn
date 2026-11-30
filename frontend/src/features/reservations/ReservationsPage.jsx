@@ -7,15 +7,22 @@ import PageHeader from '../../components/PageHeader.jsx';
 import Pagination from '../../components/Pagination.jsx';
 import SearchBox from '../../components/SearchBox.jsx';
 import { useAsyncAction } from '../../hooks/useAsyncAction.js';
+import { useConfirm } from '../../hooks/useConfirm.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
 import { useResource } from '../../hooks/useResource.js';
 import { countNights, formatCurrency, formatDate } from '../../utils/format.js';
 import ReservationForm from './ReservationForm.jsx';
 
-async function removeReservation(reservation) {
-  if (!window.confirm('Cancelar esta reserva?')) return false;
+async function cancelReservation(reservation, confirm) {
+  const confirmed = await confirm({
+    title: 'Cancelar reserva?',
+    message: 'A reserva continua no histórico, marcada como cancelada, e o canil fica livre.',
+    confirmLabel: 'Cancelar reserva',
+    variant: 'danger',
+  });
+  if (!confirmed) return false;
 
-  await reservationsApi.remove(reservation.id);
+  await reservationsApi.cancel(reservation.id);
 
   return true;
 }
@@ -24,9 +31,9 @@ export default function ReservationsPage() {
   const reservations = useResource(reservationsApi.list);
   const owners = useResource(ownersApi.list);
   const [creating, setCreating] = useState(false);
-  const removal = useAsyncAction(removeReservation);
+  const confirm = useConfirm();
+  const cancellation = useAsyncAction((reservation) => cancelReservation(reservation, confirm));
 
-  // o nome do dono vem da lista de donos, pelo id
   const list = [...(reservations.data ?? [])].sort((a, b) => b.checkin.localeCompare(a.checkin));
   const ownerNames = new Map((owners.data ?? []).map((owner) => [owner.id, owner.name_owner]));
 
@@ -37,6 +44,7 @@ export default function ReservationsPage() {
       formatDate(reservation.checkin),
       formatDate(reservation.checkout),
       `canil ${reservation.kennels_id}`,
+      reservation.canceled_at ? 'cancelada' : 'ativa',
     ].join(' ');
   const paged = usePagedList(list, searchText);
 
@@ -45,7 +53,7 @@ export default function ReservationsPage() {
   else if (paged.totalItems === 0) emptyMessage = 'Nenhuma reserva encontrada para a busca.';
 
   function openForm() {
-    removal.reset();
+    cancellation.reset();
     setCreating(true);
   }
 
@@ -54,8 +62,8 @@ export default function ReservationsPage() {
     reservations.reload();
   }
 
-  async function handleRemove(reservation) {
-    const { ok, value } = await removal.run(reservation);
+  async function handleCancel(reservation) {
+    const { ok, value } = await cancellation.run(reservation);
     if (ok && value) reservations.reload();
   }
 
@@ -69,7 +77,7 @@ export default function ReservationsPage() {
         <ReservationForm owners={owners.data} onSaved={handleSaved} onCancel={() => setCreating(false)} />
       )}
 
-      <ErrorSummary error={removal.error} />
+      <ErrorSummary error={cancellation.error} />
 
       <AsyncContent loading={reservations.loading} error={reservations.error}>
         {list.length > 0 && (
@@ -96,12 +104,13 @@ export default function ReservationsPage() {
                     <th>Saída</th>
                     <th>Diárias</th>
                     <th>Total</th>
+                    <th>Situação</th>
                     <th aria-label="Ações" />
                   </tr>
                 </thead>
                 <tbody>
                   {paged.pageItems.map((reservation) => (
-                    <tr key={reservation.id}>
+                    <tr key={reservation.id} className={reservation.canceled_at ? 'row--canceled' : undefined}>
                       <td>
                         {reservation.pets.map((pet) => pet.name_pet).join(', ')}
                         <br />
@@ -113,15 +122,29 @@ export default function ReservationsPage() {
                       <td>{countNights(reservation.checkin, reservation.checkout)}</td>
                       <td>{formatCurrency(reservation.total_amount)}</td>
                       <td>
-                        <div className="actions">
-                          <Button
-                            variant="danger"
-                            className="btn--small"
-                            pending={removal.pending}
-                            onClick={() => handleRemove(reservation)}
+                        {reservation.canceled_at ? (
+                          <span
+                            className="badge badge--danger"
+                            title={`Cancelada em ${formatDate(reservation.canceled_at.slice(0, 10))}`}
                           >
-                            Cancelar
-                          </Button>
+                            Cancelada
+                          </span>
+                        ) : (
+                          'Ativa'
+                        )}
+                      </td>
+                      <td>
+                        <div className="actions">
+                          {!reservation.canceled_at && (
+                            <Button
+                              variant="danger"
+                              className="btn--small"
+                              pending={cancellation.pending}
+                              onClick={() => handleCancel(reservation)}
+                            >
+                              Cancelar
+                            </Button>
+                          )}
                         </div>
                       </td>
                     </tr>

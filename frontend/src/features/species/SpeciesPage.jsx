@@ -8,18 +8,25 @@ import PageHeader from '../../components/PageHeader.jsx';
 import Pagination from '../../components/Pagination.jsx';
 import SearchBox from '../../components/SearchBox.jsx';
 import { useAsyncAction } from '../../hooks/useAsyncAction.js';
+import { useConfirm } from '../../hooks/useConfirm.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
 import { useResource } from '../../hooks/useResource.js';
 import SpeciesForm from './SpeciesForm.jsx';
 
-async function removeSpecies(species) {
+async function removeSpecies(species, confirm) {
   if (species.breeds.length > 0) {
     throw new ApiError(
       409,
       `${species.name_specie} tem raças cadastradas. Exclua as raças antes de excluir a espécie.`,
     );
   }
-  if (!window.confirm(`Excluir a espécie ${species.name_specie}?`)) return false;
+  const confirmed = await confirm({
+    title: 'Excluir espécie?',
+    message: `A espécie ${species.name_specie} será excluída. Esta ação não pode ser desfeita.`,
+    confirmLabel: 'Excluir',
+    variant: 'danger',
+  });
+  if (!confirmed) return false;
 
   await speciesApi.remove(species.id);
 
@@ -31,7 +38,8 @@ const speciesSearchText = (species) => species.name_specie;
 export default function SpeciesPage() {
   const species = useResource(speciesApi.list);
   const [editing, setEditing] = useState(null);
-  const removal = useAsyncAction(removeSpecies);
+  const confirm = useConfirm();
+  const removal = useAsyncAction((species) => removeSpecies(species, confirm));
 
   const list = [...(species.data ?? [])].sort((a, b) => a.name_specie.localeCompare(b.name_specie));
   const paged = usePagedList(list, speciesSearchText);

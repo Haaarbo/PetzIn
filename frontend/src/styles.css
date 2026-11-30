@@ -497,3 +497,47 @@ a.brand:hover {
 .combobox__empty {
   color: var(--muted);
 }
+
+.badge--danger {
+  background: var(--danger);
+}
+
+.table .badge {
+  margin-left: 0;
+}
+
+.row--canceled td {
+  color: var(--muted);
+}
+
+.dialog {
+  width: min(440px, calc(100% - 32px));
+  padding: 0;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #212529;
+}
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.dialog__body {
+  padding: 20px;
+}
+
+.dialog__title {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.dialog__message {
+  margin: 0 0 20px;
+}
+
+.dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

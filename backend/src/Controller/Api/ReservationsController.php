@@ -3,8 +3,10 @@ declare(strict_types=1);
 
 namespace App\Controller\Api;
 
+use App\Exception\ApiException;
 use App\Service\ReservationService;
 use Cake\Http\Response;
+use Cake\I18n\DateTime;
 
 class ReservationsController extends ApiController
 {
@@ -26,6 +28,21 @@ class ReservationsController extends ApiController
             $entity = $this->service->save((array)$this->request->getData());
 
             return $this->respond(['data' => $this->findEntity($entity->id)], 201);
+        });
+    }
+
+    public function cancel(string $id): Response
+    {
+        return $this->handle(function () use ($id): Response {
+            $reservation = $this->findEntity($id);
+            if ($reservation->canceled_at !== null) {
+                throw new ApiException('Esta reserva já foi cancelada.', 409);
+            }
+
+            $reservation->canceled_at = DateTime::now();
+            $this->persist($reservation);
+
+            return $this->respond(['data' => $this->findEntity($id)]);
         });
     }
 
